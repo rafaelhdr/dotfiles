@@ -16,6 +16,11 @@ config/             source config files (symlinked into ~)
                     a per-machine os.conf symlink; tabs.css = Linux GTK styling)
     herdr/          herdr config.toml (only the file is symlinked; the directory
                     also holds herdr's runtime sockets, logs and sessions)
+    herdr-app/      Herdr desktop app: the space-folders layout + mod
+                    (github.com/jankeesvw/herdr-space-folders, unmodified),
+                    catppuccin theme, keys.<os>.json (linked as keys.json),
+                    settings.shared.json (merged into the app-written
+                    settings.json, never linked)
 packages_common.txt pacman packages installed always (server and desktop)
 packages_desktop.txt pacman packages for GUI/desktop use (gitg, gnome-tweaks, proton-vpn-gtk-app)
 packages_hyprland.txt pacman packages for the Hyprland desktop
@@ -25,7 +30,7 @@ setup.sh            entry point: dispatches on `uname` — Darwin runs symlinks 
 setup_arch.sh       pacman install (common, + desktop/hyprland if requested) + oh-my-zsh
 setup_macos.sh      installs Homebrew if missing, then packages_brew.txt + oh-my-zsh
 setup_hyprland.sh   installs hyprland packages (pacman + AUR via paru)
-create_symlinks.sh  creates symlinks from config/ into ~/ (desktop-only links gated by the same prompt); OS-aware via `uname` — on macOS it always links ghostty (os.conf -> macos.conf), on Linux ghostty is linked only for desktop installs (os.conf -> linux.conf)
+create_symlinks.sh  creates symlinks from config/ into ~/ (desktop-only links gated by the same prompt); OS-aware via `uname` — on macOS it always links ghostty (os.conf -> macos.conf), on Linux ghostty is linked only for desktop installs (os.conf -> linux.conf); on macOS it also links the Herdr app files (link_herdr_app)
 ```
 
 On Linux, `setup.sh` asks "Include hyprland and related packages? [Y/n]" and
