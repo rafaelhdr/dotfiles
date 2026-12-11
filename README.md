@@ -34,3 +34,14 @@ Ghostty is not in `packages_brew.txt` because it's a cask; install it with
 macOS include. Shared settings live in `config`; Linux-only GTK bits
 (`gtk-custom-css`/`tabs.css`) stay in `linux.conf` and macOS-only bits in
 `macos.conf`, so each platform loads only what it supports.
+
+# Herdr app
+
+`config/.config/herdr-app/` holds the Herdr desktop app setup: the
+[space-folders](https://github.com/jankeesvw/herdr-space-folders) layout and
+mod, a Catppuccin Mocha theme and the herdr TUI's direct navigation keys
+(alt+j/k spaces, alt+m/n tabs, alt+r rename tab, alt+shift+j/k agents).
+On macOS `create_symlinks.sh` links them into `~/.config/herdr-app` and merges
+`settings.shared.json` into the app's `settings.json` (left Option acts as Alt,
+as in Ghostty). Restart Herdr after pulling: it doesn't hot-reload linked files.
+Spaces and tabs aren't here: they live in each machine's herdr-core.
