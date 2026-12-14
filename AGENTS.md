@@ -31,6 +31,7 @@ setup_arch.sh       pacman install (common, + desktop/hyprland if requested) + o
 setup_macos.sh      installs Homebrew if missing, then packages_brew.txt + oh-my-zsh
 setup_hyprland.sh   installs hyprland packages (pacman + AUR via paru)
 create_symlinks.sh  creates symlinks from config/ into ~/ (desktop-only links gated by the same prompt); OS-aware via `uname` — on macOS it always links ghostty (os.conf -> macos.conf), on Linux ghostty is linked only for desktop installs (os.conf -> linux.conf); on macOS it also links the Herdr app files (link_herdr_app)
+create_symlinks.ps1 Windows only: links the Herdr app files (keys.windows.json); copies them when symlinks aren't allowed, junctions the mod folder
 ```
 
 On Linux, `setup.sh` asks "Include hyprland and related packages? [Y/n]" and

@@ -43,5 +43,8 @@ mod, a Catppuccin Mocha theme and the herdr TUI's direct navigation keys
 (alt+j/k spaces, alt+m/n tabs, alt+r rename tab, alt+shift+j/k agents).
 On macOS `create_symlinks.sh` links them into `~/.config/herdr-app` and merges
 `settings.shared.json` into the app's `settings.json` (left Option acts as Alt,
-as in Ghostty). Restart Herdr after pulling: it doesn't hot-reload linked files.
+as in Ghostty). On Windows run `pwsh ./create_symlinks.ps1` instead: it does
+the same with `keys.windows.json`, but copies the files when symlinks aren't
+allowed (no Developer Mode or admin), so rerun it after pulling.
+Restart Herdr after pulling: it doesn't hot-reload linked files.
 Spaces and tabs aren't here: they live in each machine's herdr-core.
