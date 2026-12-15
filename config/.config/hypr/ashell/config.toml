@@ -11,7 +11,13 @@ check_cmd = "checkupdates; paru -Qua"
 update_cmd = 'ghostty -e bash -c "paru; echo Done - Press enter to exit; read" &'
 
 [workspaces]
-enable_workspace_filling = true
+visibility_mode = "All"
+indicator_format = "Name"
+group_by_monitor = false
+enable_workspace_filling = false
+disable_special_workspaces = false
+enable_virtual_desktops = false
+workspace_names = []
 
 [media_player]
 max_text_length = 50
