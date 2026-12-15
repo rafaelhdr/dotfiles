@@ -14,7 +14,7 @@ hl.bind("CTRL + ALT + SHIFT + SEMICOLON", function()
         hl.dispatch(hl.dsp.dpms({ action = "off" }))
     end, { timeout = 500, type = "oneshot" })
 end)
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen-browser -P"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(vars.fileManager))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("scrcpy --turn-screen-off -e"))
 

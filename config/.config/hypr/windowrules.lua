@@ -49,6 +49,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "zen-profile-picker-float",
+    match = { title = "Little Zen" },
+    float = true,
+})
+
+hl.window_rule({
     name = "float-gnome-calculator",
     match = { class = "org.gnome.Calculator" },
     float = true,
