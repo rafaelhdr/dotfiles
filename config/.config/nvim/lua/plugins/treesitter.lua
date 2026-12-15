@@ -8,8 +8,10 @@ return {
         vim.api.nvim_create_autocmd("FileType", {
             pattern = langs,
             callback = function()
-                vim.treesitter.start()
-                vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                -- parser may be missing: install() is async, or tree-sitter-cli is absent
+                if pcall(vim.treesitter.start) then
+                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
             end,
         })
     end,
