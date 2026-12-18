@@ -114,3 +114,9 @@ betterleaks() {
         -v "$PWD/.betterleaks-reports":/out \
     ghcr.io/betterleaks/betterleaks:latest "$@"
 }
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+# Optional: only where Kiri is installed (Mac/Windows, not Linux)
+if [ -d "$HOME/.kiri/bin" ]; then
+    case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+fi
