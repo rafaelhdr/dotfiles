@@ -24,9 +24,11 @@ jobs:
           fetch-depth: ${{ github.event_name == 'push' && 0 || 2 }}
 
       - name: Run Betterleaks
-        uses: dortort/betterleaks-action@v0.1.0
+        uses: dortort/betterleaks-action@v0.3.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Pin the CLI: the action passes v1.x flags, which betterleaks v2 removed
+          version: v1.10.1
           # Auto-mode: git scan on push, dir scan on PR
           scan-mode: auto
           # Validate secrets against live services to reduce false positives
